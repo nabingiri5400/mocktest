@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upskill from Cambridge — Mock Test</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D85A30;
+    --red-light: #FAECE7;
+    --red-dark: #993C1D;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+    --gray-50: #F7F7F5;
+    --gray-100: #EDECE9;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-900: #1A1A18;
+    --text: #1A1A18;
+    --text-muted: #5F5E5A;
+    --border: #D3D1C7;
+    --bg: #FFFFFF;
+    --surface: #F7F7F5;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--surface);
+    min-height: 100vh;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    background: var(--gray-900);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 40px 40px;
+  }
+  .cover-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .cover-title span { color: var(--red); }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 400px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .cover-meta-item {
+    background: rgba(255,255,255,0.04);
+    padding: 16px;
+    text-align: center;
+  }
+  .cover-meta-item .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: #fff;
+    display: block;
+  }
+  .cover-meta-item .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .cover-footer {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+  .cover-start {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    margin-top: 32px;
+    transition: background 0.15s;
+  }
+  .cover-start:hover { background: var(--red-dark); }
+
+  /* NAV */
+  .test-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 52px;
+  }
+  .nav-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .nav-pills {
+    display: flex;
+    gap: 4px;
+  }
+  .nav-pill {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { background: var(--surface); }
+  .nav-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* MAIN CONTENT */
+  .test-body { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section-page { display: none; }
+  .section-page.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    border-left: 4px solid var(--red);
+    padding-left: 16px;
+    margin-bottom: 32px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .section-intro {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--teal-dark);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* PART CARDS */
+  .part-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--border);
+  }
+  .part-badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .part-badge.teal { background: var(--teal); }
+  .part-title { font-weight: 600; font-size: 14px; color: var(--text); }
+  .part-timing {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .part-body { padding: 18px 20px 20px; }
+
+  .instruction {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  /* QUESTIONS */
+  .q-block { margin-bottom: 22px; }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .q-text { font-size: 14.5px; color: var(--text); margin-bottom: 10px; line-height: 1.55; }
+  .q-options { display: flex; flex-direction: column; gap: 7px; }
+  .q-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.12s, background 0.12s;
+    background: #fff;
+  }
+  .q-option:hover { border-color: var(--red); background: var(--red-light); }
+  .q-option input[type="radio"] { margin-top: 2px; accent-color: var(--red); flex-shrink: 0; }
+  .q-option label { cursor: pointer; line-height: 1.5; }
+
+  /* ORDERING TASK */
+  .order-items { display: flex; flex-direction: column; gap: 8px; }
+  .order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    background: #fff;
+    font-size: 14px;
+  }
+  .order-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  select.order-select {
+    margin-left: auto;
+    font-size: 13px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  /* GAP FILL */
+  .gap-fill-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .gap-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--red);
+    background: transparent;
+    width: 120px;
+    font-size: 14px;
+    padding: 2px 4px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .gap-input:focus { background: var(--red-light); }
+
+  /* TEXT PASSAGES */
+  .text-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .text-box .sender { font-weight: 600; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+
+  /* SPEAKING NOTES */
+  .speaking-notes {
+    background: #FFFBF0;
+    border: 1px dashed #EF9F27;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .speaking-notes .notes-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #BA7517;
+    margin-bottom: 8px;
+  }
+  .speaking-notes ul { padding-left: 18px; }
+  .speaking-notes ul li { font-size: 14px; color: var(--text); margin-bottom: 4px; }
+  .tense-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .tense-table th { background: var(--gray-900); color: #fff; padding: 8px 12px; text-align: left; font-weight: 500; }
+  .tense-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .tense-table tr:last-child td { border-bottom: none; }
+
+  /* READING PASSAGE */
+  .reading-passage {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .reading-passage h4 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+  .reading-passage p { margin-bottom: 12px; }
+  .reading-passage p:last-child { margin-bottom: 0; }
+
+  /* WRITING */
+  .writing-prompt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .writing-prompt strong { color: var(--text); }
+  .writing-prompt .points { margin-top: 10px; padding-left: 18px; }
+  .writing-prompt .points li { margin-bottom: 5px; }
+  .writing-area {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 160px;
+    resize: vertical;
+    color: var(--text);
+    line-height: 1.65;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .writing-area:focus { border-color: var(--red); }
+  .word-counter { font-size: 12px; color: var(--text-muted); margin-top: 6px; text-align: right; }
+  .word-counter span { font-weight: 600; color: var(--red); }
+
+  /* DIVIDERS */
+  .part-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 20px;
+  }
+
+  /* SCORE SHEET */
+  .score-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .score-table th { background: var(--gray-900); color: #fff; padding: 10px 14px; text-align: left; font-weight: 500; }
+  .score-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .score-table td:last-child { width: 120px; }
+  .score-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  .score-input:focus { border-color: var(--red); }
+  .score-section-row td { background: var(--surface); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+
+  /* TRANSCRIPT */
+  .transcript-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .transcript-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .transcript-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+  .speaker { color: var(--red); font-weight: 600; }
+
+  /* BUTTONS */
+  .btn-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 11px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.12s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* SECTION COMPLETE */
+  .section-complete {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--teal-light);
+    border-radius: 10px;
+    margin-top: 32px;
+  }
+  .section-complete h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--teal-dark); margin-bottom: 8px; }
+  .section-complete p { font-size: 14px; color: var(--teal); }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: #FFFBF0;
+    border: 1px solid #EF9F27;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #633806;
+    margin-bottom: 20px;
+  }
+
+  /* NOTICE */
+  .secure-notice {
+    display: flex;
+    gap: 10px;
+    background: #F0F6FF;
+    border: 1px solid #B5D4F4;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #0C447C;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .secure-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+  @media (max-width: 600px) {
+    .cover-meta { grid-template-columns: repeat(2, 1fr); }
+    .nav-pills { gap: 2px; }
+    .nav-pill { padding: 4px 7px; font-size: 10px; }
+    .test-body { padding: 24px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover" id="coverPage">
+  <div>
+    <div class="cover-logo">Queen's &amp; Queen's · Cambridge Upskill</div>
+  </div>
+  <div>
+    <div class="cover-badge">Practice Test · A2 – B1</div>
+    <h1 class="cover-title">Upskill from<br><span>Cambridge</span></h1>
+    <p class="cover-sub">A full-length mock examination. Work through each section in order, just as you would on test day.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="num">4</span><span class="lbl">Sections</span></div>
+      <div class="cover-meta-item"><span class="num">92</span><span class="lbl">Minutes</span></div>
+      <div class="cover-meta-item"><span class="num">17</span><span class="lbl">Parts</span></div>
+      <div class="cover-meta-item"><span class="num">A2–B1</span><span class="lbl">Level</span></div>
+    </div>
+    <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:8px;">
+      Sections: Speaking (12 min) · Listening (25 min) · Reading (25 min) · Writing (30 min)
+    </div>
+    <button class="cover-start" onclick="startTest()">Begin Test →</button>
+  </div>
+  <div class="cover-footer">Prepared by Queen's &amp; Queen's · Not for resale · Practice use only</div>
+</div>
+
+<!-- TEST INTERFACE -->
+<div id="testInterface" style="display:none;">
+
+  <nav class="test-nav">
+    <span class="nav-title">Upskill Mock Test</span>
+    <div class="nav-pills">
+      <button class="nav-pill" onclick="goSection('speaking')">Speaking</button>
+      <button class="nav-pill" onclick="goSection('listening')">Listening</button>
+      <button class="nav-pill" onclick="goSection('reading')">Reading</button>
+      <button class="nav-pill" onclick="goSection('writing')">Writing</button>
+      <button class="nav-pill" onclick="goSection('transcripts')">Transcripts</button>
+      <button class="nav-pill" onclick="goSection('scores')">Score Sheet</button>
+    </div>
+  </nav>
+
+  <div class="test-body">
+
+    <!-- ==================== SPEAKING ==================== -->
+    <div class="section-page" id="sec-speaking">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 1</div>
+        <h2 class="section-title">Speaking</h2>
+        <div class="section-meta">5 parts · 12 minutes · Recorded automatically by the app</div>
+      </div>
+
+      <div class="secure-notice">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#378ADD" stroke-width="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Before you start: the app will ask for microphone access. Tap <strong>Allow</strong>. Once you begin a part, you cannot pause or restart it.</span>
+      </div>
+
+      <div class="section-intro">
+        Speak clearly and at a natural pace. The software grades your clarity and structure — not your accent. Always answer in full sentences and use words from the question in your reply.
+      </div>
+
+      <!-- PART 1 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 1</span>
+          <span class="part-title">Listen and answer</span>
+          <span class="part-timing">10 sec per answer · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four short questions. Answer each one. You have 10 seconds to speak after the beep. Record your response on the app — use these questions to practise.</p>
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">What time do you usually wake up in the morning?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">Do you prefer travelling by bus or by motorbike? Why?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">What is your favourite day of the week?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">Do you live near your workplace or school?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 2</span>
+          <span class="part-title">Listen and answer (longer)</span>
+          <span class="part-timing">20 sec per answer · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four questions. Each question gives you 20 seconds to speak. Give a fuller response with a reason or example.</p>
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">Tell me about a piece of technology you use every day. What do you use it for?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">Describe a meal you enjoy eating with your family. When do you usually have it?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">What do you like to do when you have free time on weekends?</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">Have you ever helped a colleague or friend with a problem? What did you do?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 3 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 3</span>
+          <span class="part-title">Read aloud</span>
+          <span class="part-timing">10 sec per sentence · 4 sentences</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read each sentence aloud clearly. The app checks your pronunciation and punctuation handling. Pause briefly at commas and stop fully at full stops.</p>
+          <div class="q-block">
+            <div class="q-num">Sentence 1</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"The office opens at nine o'clock every morning, including Saturday."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 2</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"She sent an email to her manager, but she did not receive a reply."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 3</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"There is a new café near the hospital, and it sells very good coffee."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 4</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"Please turn off your phone before the meeting begins."</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 4 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 4</span>
+          <span class="part-title">Read aloud (extended)</span>
+          <span class="part-timing">10 sec per sentence · 4 sentences</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read each sentence clearly. These sentences are slightly longer and more complex than Part 3.</p>
+          <div class="q-block">
+            <div class="q-num">Sentence 1</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"Although the weather was cold, the outdoor market was very busy on Sunday afternoon."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 2</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"The training session has been moved to Thursday, so please check your schedule before you arrive."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 3</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"I have worked at this company for three years, and I have learned a great deal from my colleagues."</div>
+          </div>
+          <div class="part-divider"></div>
+          <div class="q-block">
+            <div class="q-num">Sentence 4</div>
+            <div class="q-text" style="font-size:15.5px; font-style:italic; background:var(--surface); padding:12px 14px; border-radius:6px; border:1px solid var(--border);">"Patients are asked to arrive fifteen minutes before their appointment and to bring their medical card."</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 5 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 5</span>
+          <span class="part-title">Leave a message</span>
+          <span class="part-timing">40 sec to prepare · at least 1 minute to speak</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read the notes below. You have 40 seconds to prepare, then record a voice message of at least one minute. Cover all the points in the notes.</p>
+          <div class="speaking-notes">
+            <div class="notes-label">Situation</div>
+            <p style="font-size:14px; margin-bottom:10px;">Your colleague Priya asked you to call her about the new team project. You cannot call her now, so you are leaving her a voicemail.</p>
+            <div class="notes-label" style="margin-top:10px;">In your message:</div>
+            <ul>
+              <li>Say why you are leaving a message instead of calling</li>
+              <li>Tell Priya the name of the project and when it starts</li>
+              <li>Explain what you need her help with</li>
+              <li>Suggest a time to speak on the phone</li>
+              <li>Ask her to confirm the plan</li>
+            </ul>
+          </div>
+          <div class="warning-box">
+            ⏱ Use the 40 seconds of preparation time to plan a beginning, middle, and end. Aim to speak for the full minute — but do not repeat sentences just to fill time.
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-nav">
+        <button class="btn btn-ghost" disabled>← Previous</button>
+        <button class="btn btn-primary" onclick="goSection('listening')">Next: Listening →</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== LISTENING ==================== -->
+    <div class="section-page" id="sec-listening">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 2</div>
+        <h2 class="section-title">Listening</h2>
+        <div class="section-meta">5 parts · 25 minutes</div>
+      </div>
+
+      <div class="secure-notice">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#378ADD" stroke-width="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>In the real test, tap <strong>Listen</strong> to play each recording. For this practice, the transcripts are in the <strong>Transcripts</strong> tab — keep them covered until you have answered.</span>
+      </div>
+
+      <div class="section-intro">
+        Read the question before you press Listen. Knowing what to listen for is your biggest advantage. Listen for key words: names, numbers, times, and places.
+      </div>
+
+      <!-- L PART 1 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge teal">Part 1</span>
+          <span class="part-title">Chat with a colleague — choose the correct reply</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four short recordings from a workplace chat. For each one, choose the reply that best fits the conversation. Then answer the comprehension question at the end.</p>
+
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">You hear a colleague say something. Choose the most appropriate reply.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="l1q1" value="a"><label>That's fine — I'll stay at the desk.</label></label>
+              <label class="q-option"><input type="radio" name="l1q1" value="b"><label>Yes, it's good to be here too.</label></label>
+              <label class="q-option"><input type="radio" name="l1q1" value="c"><label>Of course, I'll set it up for you now.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">You hear a colleague say something. Choose the most appropriate reply.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="l1q2" value="a"><label>Don't worry — I already sent it yesterday.</label></label>
+              <label class="q-option"><input type="radio" name="l1q2" value="b"><label>Yes, the printer is on the third floor.</label></label>
+              <label class="q-option"><input type="radio" name="l1q2" value="c"><label>I usually arrive at half past eight.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">You hear a colleague say something. Choose the most appropriate reply.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="l1q3" value="a"><label>I'll book a table for four people.</label></label>
+              <label class="q-option"><input type="radio" name="l1q3" value="b"><label>Sorry, I have a meeting at that time.</label></label>
+              <label class="q-option"><input type="radio" name="l1q3" value="c"><label>That's a great idea — I love that place.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">You hear a colleague say something. Choose the most appropriate reply.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="l1q4" value="a"><label>I think it was on the shared drive.</label></label>
+              <label class="q-option"><input type="radio" name="l1q4" value="b"><label>Yes, I finished the presentation at 6 pm.</label></label>
+              <label class="q-option"><input type="radio" name="l1q4" value="c"><label>No, the meeting is on Wednesday, not Thursday.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Comprehension Question</div>
+            <div class="q-text">What is the general topic of the workplace chat?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="l1q5" value="a"><label>Organising a team lunch</label></label>
+              <label class="q-option"><input type="radio" name="l1q5" value="b"><label>Day-to-day office tasks and communication</label></label>
+              <label class="q-option"><input type="radio" name="l1q5" value="c"><label>Planning a business trip abroad</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L PART 2 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge teal">Part 2</span>
+          <span class="part-title">Order the information</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear a recording of a meeting. Put the five actions in the order they are mentioned. Write 1 (first) to 5 (last) next to each item.</p>
+          <div class="order-items">
+            <div class="order-item">
+              <div class="order-num">?</div>
+              <span>The team leader asked everyone to update the project tracker.</span>
+              <select class="order-select" name="lp2_a"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+            <div class="order-item">
+              <div class="order-num">?</div>
+              <span>A team member mentioned a problem with the delivery date.</span>
+              <select class="order-select" name="lp2_b"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+            <div class="order-item">
+              <div class="order-num">?</div>
+              <span>The manager welcomed everyone to the meeting.</span>
+              <select class="order-select" name="lp2_c"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+            <div class="order-item">
+              <div class="order-num">?</div>
+              <span>The next meeting date was confirmed.</span>
+              <select class="order-select" name="lp2_d"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+            <div class="order-item">
+              <div class="order-num">?</div>
+              <span>Sales figures for last month were presented.</span>
+              <select class="order-select" name="lp2_e"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L PART 3 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge teal">Part 3</span>
+          <span class="part-title">Fill in the gap</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four short recordings. For each one, write the missing word in the gap. Write exactly what you hear.</p>
+
+          <div class="gap-fill-item">
+            <strong>Recording 1:</strong> The customer asked to speak to someone in the <input class="gap-input" type="text" placeholder="..."> department.
+          </div>
+          <div class="gap-fill-item">
+            <strong>Recording 2:</strong> The flight departs at <input class="gap-input" type="text" placeholder="..."> in the morning.
+          </div>
+          <div class="gap-fill-item">
+            <strong>Recording 3:</strong> Please remember to bring your <input class="gap-input" type="text" placeholder="..."> card to the appointment.
+          </div>
+          <div class="gap-fill-item">
+            <strong>Recording 4:</strong> The workshop will take place in Room <input class="gap-input" type="text" placeholder="...">.
+          </div>
+        </div>
+      </div>
+
+      <!-- L PART 4 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge teal">Part 4</span>
+          <span class="part-title">Choose the correct answer</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four short recordings. For each one, choose the correct answer from the options.</p>
+
+          <div class="q-block">
+            <div class="q-num">Recording 1</div>
+            <div class="q-text">Why is the woman calling?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp4q1" value="a"><label>To cancel an appointment</label></label>
+              <label class="q-option"><input type="radio" name="lp4q1" value="b"><label>To confirm a delivery time</label></label>
+              <label class="q-option"><input type="radio" name="lp4q1" value="c"><label>To ask for directions to the office</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 2</div>
+            <div class="q-text">What does the man say about the new health app?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp4q2" value="a"><label>It costs too much money to download.</label></label>
+              <label class="q-option"><input type="radio" name="lp4q2" value="b"><label>He uses it to track his sleep and exercise.</label></label>
+              <label class="q-option"><input type="radio" name="lp4q2" value="c"><label>He thinks it is too complicated to use.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 3</div>
+            <div class="q-text">Where will the staff training take place?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp4q3" value="a"><label>In the main conference room</label></label>
+              <label class="q-option"><input type="radio" name="lp4q3" value="b"><label>At the city library</label></label>
+              <label class="q-option"><input type="radio" name="lp4q3" value="c"><label>Online via video call</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 4</div>
+            <div class="q-text">What does the woman suggest the man do first?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp4q4" value="a"><label>Read the instruction manual</label></label>
+              <label class="q-option"><input type="radio" name="lp4q4" value="b"><label>Call the technical support team</label></label>
+              <label class="q-option"><input type="radio" name="lp4q4" value="c"><label>Restart the computer</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- L PART 5 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge teal">Part 5</span>
+          <span class="part-title">Choose the correct answer (extended)</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">You will hear four slightly longer recordings. For each one, choose the correct answer.</p>
+
+          <div class="q-block">
+            <div class="q-num">Recording 1</div>
+            <div class="q-text">According to the announcement, what should passengers with connecting flights do?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp5q1" value="a"><label>Go immediately to Gate 12 without collecting their luggage</label></label>
+              <label class="q-option"><input type="radio" name="lp5q1" value="b"><label>Speak to an airline staff member at the information desk</label></label>
+              <label class="q-option"><input type="radio" name="lp5q1" value="c"><label>Wait in the arrivals hall for further instructions</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 2</div>
+            <div class="q-text">What is the main purpose of the voicemail?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp5q2" value="a"><label>To apologise for being late to a meeting</label></label>
+              <label class="q-option"><input type="radio" name="lp5q2" value="b"><label>To ask a colleague to cover a shift</label></label>
+              <label class="q-option"><input type="radio" name="lp5q2" value="c"><label>To update a client on a project timeline</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 3</div>
+            <div class="q-text">What does the podcast presenter say about working from home?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp5q3" value="a"><label>Most workers are equally productive at home and in the office.</label></label>
+              <label class="q-option"><input type="radio" name="lp5q3" value="b"><label>The biggest challenge is staying focused without colleagues nearby.</label></label>
+              <label class="q-option"><input type="radio" name="lp5q3" value="c"><label>Companies should require all staff to return to the office full time.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Recording 4</div>
+            <div class="q-text">The doctor says patients should do which of the following to stay healthy?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="lp5q4" value="a"><label>Exercise for at least an hour every morning before work</label></label>
+              <label class="q-option"><input type="radio" name="lp5q4" value="b"><label>Walk for thirty minutes a day and reduce screen time in the evening</label></label>
+              <label class="q-option"><input type="radio" name="lp5q4" value="c"><label>Take vitamins daily and avoid all processed food</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-nav">
+        <button class="btn btn-ghost" onclick="goSection('speaking')">← Speaking</button>
+        <button class="btn btn-primary" onclick="goSection('reading')">Next: Reading →</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== READING ==================== -->
+    <div class="section-page" id="sec-reading">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 3</div>
+        <h2 class="section-title">Reading</h2>
+        <div class="section-meta">5 parts · 25 minutes · Aim for 5 minutes per part</div>
+      </div>
+
+      <div class="section-intro">
+        Read the instructions carefully. Look for capital letters and numbers — they are often the answer to Who, When, Where, and How much questions. Guess unknown words from context.
+      </div>
+
+      <!-- R PART 1 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 1</span>
+          <span class="part-title">Short texts — choose the meaning</span>
+          <span class="part-timing">~5 min · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read the four texts below. For each one, choose the answer that best matches the meaning.</p>
+
+          <div class="q-block">
+            <div class="q-num">Text 1</div>
+            <div class="text-box"><strong>Notice in a staff kitchen:</strong><br><br>"Please wash your cup and plate before leaving the kitchen. The cleaner does not wash personal items. Thank you."</div>
+            <div class="q-text">What does this notice tell staff?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp1q1" value="a"><label>The cleaner will only clean the kitchen on certain days.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q1" value="b"><label>Staff must clean their own dishes before they leave.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q1" value="c"><label>Staff should take their cups and plates home.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Text 2</div>
+            <div class="text-box"><strong>Message from Binod to Sagar:</strong><br><br>"I will be 10 minutes late to the meeting. Can you start without me? I have the agenda — I'll forward it to you now."</div>
+            <div class="q-text">What is Binod asking Sagar to do?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp1q2" value="a"><label>Wait for Binod before starting the meeting.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q2" value="b"><label>Begin the meeting without Binod and receive the agenda by email.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q2" value="c"><label>Cancel the meeting and reschedule for another time.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Text 3</div>
+            <div class="text-box"><strong>Sign at a shopping centre entrance:</strong><br><br>"This store will close at 7 pm this Sunday due to a private event. We apologise for any inconvenience. Normal hours resume on Monday."</div>
+            <div class="q-text">What does this sign tell customers?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp1q3" value="a"><label>The store is closed every Sunday.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q3" value="b"><label>The store will shut earlier than usual this Sunday.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q3" value="c"><label>The event is open to all customers on Sunday evening.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Text 4</div>
+            <div class="text-box"><strong>Email subject line and first line:</strong><br><br>"Subject: Your order has been dispatched<br>Your parcel is on its way! Estimated delivery: Tuesday 10 June, between 9 am and 1 pm."</div>
+            <div class="q-text">What is the email telling the customer?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp1q4" value="a"><label>The order has been cancelled and will be refunded.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q4" value="b"><label>The item has been sent and will arrive on a specific morning.</label></label>
+              <label class="q-option"><input type="radio" name="rp1q4" value="c"><label>The delivery was delayed and will now arrive next week.</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R PART 2 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 2</span>
+          <span class="part-title">Complete the sentence</span>
+          <span class="part-timing">~5 min · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read each sentence. Choose the correct word to fill the gap.</p>
+
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">She has worked at the hospital for ten years, ________ she knows all the doctors very well.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp2q1" value="a"><label>but</label></label>
+              <label class="q-option"><input type="radio" name="rp2q1" value="b"><label>so</label></label>
+              <label class="q-option"><input type="radio" name="rp2q1" value="c"><label>although</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">The bus ________ arrives at Platform 3. Please check the screen for changes.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp2q2" value="a"><label>usually</label></label>
+              <label class="q-option"><input type="radio" name="rp2q2" value="b"><label>already</label></label>
+              <label class="q-option"><input type="radio" name="rp2q2" value="c"><label>just</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">Can you please ________ me the report by the end of today?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp2q3" value="a"><label>give</label></label>
+              <label class="q-option"><input type="radio" name="rp2q3" value="b"><label>send</label></label>
+              <label class="q-option"><input type="radio" name="rp2q3" value="c"><label>write</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">We need to ________ a decision before the meeting on Friday.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp2q4" value="a"><label>do</label></label>
+              <label class="q-option"><input type="radio" name="rp2q4" value="b"><label>make</label></label>
+              <label class="q-option"><input type="radio" name="rp2q4" value="c"><label>take</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R PART 3 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 3</span>
+          <span class="part-title">Complete the sentence (extended)</span>
+          <span class="part-timing">~5 min · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read each sentence. Choose the correct word or phrase to fill the gap. The vocabulary is slightly more challenging than Part 2.</p>
+
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">The new system is ________ to use because it has clear instructions at every step.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp3q1" value="a"><label>straightforward</label></label>
+              <label class="q-option"><input type="radio" name="rp3q1" value="b"><label>ambitious</label></label>
+              <label class="q-option"><input type="radio" name="rp3q1" value="c"><label>exhausting</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">The manager ________ the team for completing the project two days early.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp3q2" value="a"><label>praised</label></label>
+              <label class="q-option"><input type="radio" name="rp3q2" value="b"><label>refused</label></label>
+              <label class="q-option"><input type="radio" name="rp3q2" value="c"><label>warned</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">I have not ________ to the new office yet, but I plan to visit next week.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp3q3" value="a"><label>been</label></label>
+              <label class="q-option"><input type="radio" name="rp3q3" value="b"><label>gone</label></label>
+              <label class="q-option"><input type="radio" name="rp3q3" value="c"><label>came</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">Despite the heavy rain, the outdoor event ________ as planned.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp3q4" value="a"><label>proceeded</label></label>
+              <label class="q-option"><input type="radio" name="rp3q4" value="b"><label>cancelled</label></label>
+              <label class="q-option"><input type="radio" name="rp3q4" value="c"><label>delayed</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R PART 4 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 4</span>
+          <span class="part-title">Complete the sentence (advanced)</span>
+          <span class="part-timing">~5 min · 4 questions</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Choose the word or phrase that best completes each sentence. These questions test more nuanced word choice.</p>
+
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">The company's decision to expand ________ on the results of last quarter's survey.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp4q1" value="a"><label>depended</label></label>
+              <label class="q-option"><input type="radio" name="rp4q1" value="b"><label>consisted</label></label>
+              <label class="q-option"><input type="radio" name="rp4q1" value="c"><label>resulted</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">The patient was asked to ________ from eating or drinking for eight hours before the test.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp4q2" value="a"><label>avoid</label></label>
+              <label class="q-option"><input type="radio" name="rp4q2" value="b"><label>refrain</label></label>
+              <label class="q-option"><input type="radio" name="rp4q2" value="c"><label>prevent</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">Passengers are ________ to arrive at least 30 minutes before their departure time.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp4q3" value="a"><label>advised</label></label>
+              <label class="q-option"><input type="radio" name="rp4q3" value="b"><label>forced</label></label>
+              <label class="q-option"><input type="radio" name="rp4q3" value="c"><label>encouraged to do</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">It is ________ to check the weather forecast before planning a hiking trip.</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp4q4" value="a"><label>sensible</label></label>
+              <label class="q-option"><input type="radio" name="rp4q4" value="b"><label>sensitive</label></label>
+              <label class="q-option"><input type="radio" name="rp4q4" value="c"><label>reasonable</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- R PART 5 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 5</span>
+          <span class="part-title">Longer text — comprehension</span>
+          <span class="part-timing">~5 min</span>
+        </div>
+        <div class="part-body">
+          <p class="instruction">Read the article below, then answer the comprehension questions that follow.</p>
+
+          <div class="reading-passage">
+            <h4>Are smartphones making us better or worse at communication?</h4>
+            <p>Most people in Nepal now own a smartphone, and it has changed the way we communicate in remarkable ways. We can contact friends and family instantly, join video calls from the top of a mountain, and translate conversations in seconds. For many workers, a smartphone has become as essential as a pen was to their parents' generation.</p>
+            <p>However, not everyone believes this change has been positive. Some researchers argue that while we send more messages than ever before, the quality of our communication has suffered. Face-to-face conversations, they say, are becoming shorter and less frequent, particularly among young people who prefer to send a voice note or a short text rather than sit down for a proper discussion.</p>
+            <p>There is also the question of attention. A 2023 study found that on average, people check their phones 96 times a day — roughly once every ten minutes. This habit, some experts argue, makes it harder to concentrate during meetings, at dinner, or even during conversations with loved ones. The people we are with, in person, sometimes receive less attention than the device in our pocket.</p>
+            <p>On the other hand, for people in remote areas, smartphones have made communication far more accessible. A farmer in a rural district can now speak to a doctor, a lawyer, or a bank manager without travelling for hours. In this sense, the technology has reduced inequality and opened up opportunities that simply did not exist before.</p>
+            <p>The truth, as is often the case, is somewhere in the middle. Smartphones are a tool. Like all tools, the value they add to our lives depends entirely on how we choose to use them.</p>
+          </div>
+
+          <div class="q-block">
+            <div class="q-num">Question 1</div>
+            <div class="q-text">According to the article, what is one positive effect of smartphones for workers?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp5q1" value="a"><label>They no longer need to write anything by hand.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q1" value="b"><label>They have become as important as basic tools were for previous generations.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q1" value="c"><label>They allow workers to avoid face-to-face meetings completely.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 2</div>
+            <div class="q-text">What concern do some researchers raise about modern communication?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp5q2" value="a"><label>People send too many messages and their phones break quickly.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q2" value="b"><label>Although we communicate more often, conversations have become less meaningful.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q2" value="c"><label>Young people no longer know how to use a telephone.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 3</div>
+            <div class="q-text">What did the 2023 study find?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp5q3" value="a"><label>People spend 96 hours a day on their phones on average.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q3" value="b"><label>The average person looks at their phone approximately every ten minutes.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q3" value="c"><label>Most people check social media more than they make phone calls.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 4</div>
+            <div class="q-text">How does the article suggest smartphones have helped people in remote areas?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp5q4" value="a"><label>By allowing them to move to cities for better opportunities.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q4" value="b"><label>By giving them access to services like healthcare and banking without long journeys.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q4" value="c"><label>By replacing the need for schools and local government offices.</label></label>
+            </div>
+          </div>
+          <div class="part-divider"></div>
+
+          <div class="q-block">
+            <div class="q-num">Question 5</div>
+            <div class="q-text">What is the writer's overall conclusion about smartphones?</div>
+            <div class="q-options">
+              <label class="q-option"><input type="radio" name="rp5q5" value="a"><label>They have caused more harm than good to society.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q5" value="b"><label>Their impact depends on how people decide to use them.</label></label>
+              <label class="q-option"><input type="radio" name="rp5q5" value="c"><label>Governments should limit smartphone use for young people.</label></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-nav">
+        <button class="btn btn-ghost" onclick="goSection('listening')">← Listening</button>
+        <button class="btn btn-primary" onclick="goSection('writing')">Next: Writing →</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== WRITING ==================== -->
+    <div class="section-page" id="sec-writing">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 4</div>
+        <h2 class="section-title">Writing</h2>
+        <div class="section-meta">2 parts · 30 minutes · At least 50 words per task</div>
+      </div>
+
+      <div class="secure-notice">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#378ADD" stroke-width="1.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Once you begin a writing part, you cannot leave it. The app counts your words as you type — the counter appears at the bottom right of the screen.</span>
+      </div>
+
+      <div class="section-intro">
+        Address every bullet point in the prompt. Use a clear greeting and sign-off. Keep your sentences simple and correct. Re-read before you submit.
+      </div>
+
+      <!-- W PART 1 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 1</span>
+          <span class="part-title">Personal email</span>
+          <span class="part-timing">~15 minutes · at least 50 words</span>
+        </div>
+        <div class="part-body">
+          <div class="writing-prompt">
+            <p>Your friend Roshan has just started a new job in a different city. Write an email to Roshan.</p>
+            <p style="margin-top:10px;">In your email:</p>
+            <ul class="points">
+              <li>congratulate Roshan on the new job</li>
+              <li>ask two questions about the new city or job</li>
+              <li>suggest a time to meet or speak online soon</li>
+            </ul>
+            <p style="margin-top:10px; font-size:13px; color:var(--text-muted);">Write at least <strong>50 words</strong>.</p>
+          </div>
+          <textarea class="writing-area" id="wt1" placeholder="Start writing your email here..." oninput="countWords('wt1','wc1')"></textarea>
+          <div class="word-counter">Word count: <span id="wc1">0</span> / 50 minimum</div>
+        </div>
+      </div>
+
+      <!-- W PART 2 -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Part 2</span>
+          <span class="part-title">Formal reply</span>
+          <span class="part-timing">~15 minutes · at least 50 words</span>
+        </div>
+        <div class="part-body">
+          <div class="writing-prompt">
+            <p>You see this notice at your local community centre:</p>
+            <div style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:12px 15px; margin:12px 0; font-style:italic; font-size:14px;">
+              <strong style="font-style:normal;">Volunteer Opportunity — Weekend English Classes</strong><br><br>
+              We are looking for volunteers to help teach basic English to adults in our community. No teaching experience is needed. If you are interested, please write to us and tell us about yourself.
+            </div>
+            <p>Write a reply to the community centre.</p>
+            <p style="margin-top:10px;">In your reply:</p>
+            <ul class="points">
+              <li>say why you are interested in volunteering</li>
+              <li>describe one relevant skill or experience you have</li>
+              <li>ask one question about the volunteer role</li>
+            </ul>
+            <p style="margin-top:10px; font-size:13px; color:var(--text-muted);">Write at least <strong>50 words</strong>.</p>
+          </div>
+          <textarea class="writing-area" id="wt2" placeholder="Start writing your reply here..." oninput="countWords('wt2','wc2')"></textarea>
+          <div class="word-counter">Word count: <span id="wc2">0</span> / 50 minimum</div>
+        </div>
+      </div>
+
+      <div class="btn-nav">
+        <button class="btn btn-ghost" onclick="goSection('reading')">← Reading</button>
+        <button class="btn btn-primary" onclick="goSection('scores')">View Score Sheet →</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== TRANSCRIPTS ==================== -->
+    <div class="section-page" id="sec-transcripts">
+      <div class="section-header">
+        <div class="section-eyebrow">Listening Section</div>
+        <h2 class="section-title">Listening Transcripts</h2>
+        <div class="section-meta">Keep this tab covered until you have completed the Listening section</div>
+      </div>
+
+      <div class="warning-box">
+        ⚠ Only open this tab after you have answered all Listening questions. In the real test, you hear recordings — not read them. These transcripts are for checking your answers and understanding only.
+      </div>
+
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:16px; color:var(--text);">Part 1 — Chat with a colleague</h3>
+
+      <div class="transcript-item">
+        <div class="transcript-label">Recording 1</div>
+        <div class="transcript-text"><span class="speaker">Colleague:</span> "Hey, could you set up the projector in Meeting Room B before the 10 o'clock briefing? I have my hands full with the welcome pack."</div>
+      </div>
+      <div class="transcript-item">
+        <div class="transcript-label">Recording 2</div>
+        <div class="transcript-text"><span class="speaker">Colleague:</span> "By the way, have you already sent the monthly summary to the finance team? They've been waiting for it since yesterday."</div>
+      </div>
+      <div class="transcript-item">
+        <div class="transcript-label">Recording 3</div>
+        <div class="transcript-text"><span class="speaker">Colleague:</span> "A few of us are going out for lunch at that new Thai place on New Road. It opens at noon — would you like to join us?"</div>
+      </div>
+      <div class="transcript-item">
+        <div class="transcript-label">Recording 4</div>
+        <div class="transcript-text"><span class="speaker">Colleague:</span> "I can't find the updated client list anywhere. Do you know where the manager saved it after last Friday's review?"</div>
+      </div>
+
+      <h3 style="font-size:15px; font-weight:600; margin:24px 0 16px; color:var(--text);">Part 2 — Meeting recording</h3>
+      <div class="transcript-item">
+        <div class="transcript-label">Full meeting transcript (ordering task)</div>
+        <div class="transcript-text">
+          <p><span class="speaker">Manager:</span> "Good morning everyone — welcome to our weekly check-in. Great to see you all here."</p>
+          <p style="margin-top:8px;"><span class="speaker">Manager:</span> "Let's start with the numbers. Sales for last month were up seven percent, which is excellent news."</p>
+          <p style="margin-top:8px;"><span class="speaker">Team member:</span> "Before we go further — I need to flag a concern. The supplier has pushed the delivery date back by two weeks. This could affect our timeline."</p>
+          <p style="margin-top:8px;"><span class="speaker">Manager:</span> "Thank you for raising that. Action point for everyone: please update the project tracker with your current status by end of play today."</p>
+          <p style="margin-top:8px;"><span class="speaker">Manager:</span> "Right, I think that covers everything. Let's meet again next Thursday at the same time. Thanks, everyone."</p>
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px; padding:0 4px;">Correct order: Welcome (1) → Sales figures (2) → Delivery problem (3) → Update tracker (4) → Next meeting confirmed (5)</p>
+
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:16px; color:var(--text);">Part 3 — Gap-fill recordings</h3>
+      <div class="transcript-item"><div class="transcript-label">Recording 1</div><div class="transcript-text">"Good afternoon. I'm calling about a problem with my bill. Could you please transfer me to someone in the <strong>billing</strong> department?"</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 2</div><div class="transcript-text">"Attention passengers: Flight 204 to Dubai is now boarding. The flight departs at <strong>six fifteen</strong> in the morning. Please proceed to Gate 7."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 3</div><div class="transcript-text">"Hello, this is Dr. Prajapati's clinic. Just a reminder that your appointment is tomorrow at two pm. Please remember to bring your <strong>insurance</strong> card."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 4</div><div class="transcript-text">"The digital marketing workshop will take place this Friday. Participants should gather in Room <strong>fourteen</strong>, which is on the second floor."</div></div>
+
+      <h3 style="font-size:15px; font-weight:600; margin:24px 0 16px; color:var(--text);">Part 4 — Short recordings</h3>
+      <div class="transcript-item"><div class="transcript-label">Recording 1</div><div class="transcript-text"><span class="speaker">Woman:</span> "Hi, this is Sunita calling from Apex Couriers. I just wanted to <strong>confirm the delivery time</strong> for your parcel tomorrow — we'll be there between two and four in the afternoon. Please make sure someone is home to receive it. Thank you."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 2</div><div class="transcript-text"><span class="speaker">Man:</span> "I've been using this health app for about three months now. It tracks how well I sleep and how many steps I walk each day. Honestly, it's made me much more aware of my habits."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 3</div><div class="transcript-text"><span class="speaker">Announcement:</span> "Attention all staff: the product training session originally scheduled for the conference room has been moved. Due to technical issues, it will now take place <strong>online via video call</strong>. Please check your email for the link."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 4</div><div class="transcript-text"><span class="speaker">Woman:</span> "Before you call IT, just try the obvious thing first — <strong>restart your computer</strong>. Nine times out of ten that solves it. If it still doesn't work after that, then yes, give them a call."</div></div>
+
+      <h3 style="font-size:15px; font-weight:600; margin:24px 0 16px; color:var(--text);">Part 5 — Extended recordings</h3>
+      <div class="transcript-item"><div class="transcript-label">Recording 1 — Airport announcement</div><div class="transcript-text">"This is an announcement for passengers travelling on Flight TG302 to Bangkok. Due to a gate change, passengers with connecting flights should proceed immediately to the information desk in Terminal 2, where <strong>an airline staff member will assist you</strong>. We apologise for any inconvenience caused."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 2 — Voicemail</div><div class="transcript-text"><span class="speaker">Speaker:</span> "Hi Laxman, it's Deepa. Listen, I know we were supposed to discuss the Greenfield account this afternoon, but something has come up. I need to ask if you can <strong>cover my shift tomorrow</strong> — just the morning, from eight to one. I'll explain everything when we speak. Please call me back as soon as you can. Thanks."</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 3 — Podcast extract</div><div class="transcript-text"><span class="speaker">Presenter:</span> "…and that brings us to the question everyone is asking: does working from home actually work? The research is mixed. Some people are more productive at home, others less so. But what almost everyone agrees on is that the <strong>hardest thing is staying focused</strong> — especially without the natural structure that comes from being surrounded by colleagues in an office…"</div></div>
+      <div class="transcript-item"><div class="transcript-label">Recording 4 — Health advice</div><div class="transcript-text"><span class="speaker">Doctor:</span> "The single most effective change most of my patients can make is very simple. Try to <strong>walk for thirty minutes every day</strong> — it doesn't need to be fast. And in the evenings, try to switch off your screens at least an hour before bed. Better sleep improves everything else."</div></div>
+
+      <div class="btn-nav">
+        <button class="btn btn-ghost" onclick="goSection('listening')">← Back to Listening</button>
+        <button class="btn btn-primary" onclick="goSection('scores')">Score Sheet →</button>
+      </div>
+    </div>
+
+
+    <!-- ==================== SCORE SHEET ==================== -->
+    <div class="section-page" id="sec-scores">
+      <div class="section-header">
+        <div class="section-eyebrow">After the Test</div>
+        <h2 class="section-title">Answer &amp; Score Sheet</h2>
+        <div class="section-meta">Record your answers here to check your work</div>
+      </div>
+
+      <div class="section-intro">
+        Use this sheet to record your answers after completing each section. For Speaking and Writing, note your own assessment. The Listening transcripts tab contains the correct answers for gap-fill tasks.
+      </div>
+
+      <!-- LISTENING SCORE -->
+      <div class="part-card" style="margin-bottom:24px;">
+        <div class="part-header">
+          <span class="part-badge teal">Listening</span>
+          <span class="part-title">Answers</span>
+        </div>
+        <div class="part-body">
+          <table class="score-table">
+            <thead><tr><th>Question</th><th>Your Answer</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr class="score-section-row"><td colspan="3">Part 1 — Choose the correct reply</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td><input class="score-input" type="text" placeholder=""></td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td><input class="score-input" type="text" placeholder=""></td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td><input class="score-input" type="text" placeholder=""></td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td><input class="score-input" type="text" placeholder=""></td></tr>
+              <tr><td>Comprehension</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td><input class="score-input" type="text" placeholder=""></td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 2 — Ordering (correct: welcome=1, sales=2, delivery=3, tracker=4, next meeting=5)</td></tr>
+              <tr><td>Order answers</td><td colspan="2"><input class="score-input" type="text" placeholder="Write your order: e.g. C, E, B, A, D"></td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 3 — Gap-fill (answers: billing, six fifteen, insurance, fourteen)</td></tr>
+              <tr><td>Gap 1</td><td><input class="score-input" type="text" placeholder="Your word"></td><td style="font-size:12px; color:var(--text-muted);">Correct: billing</td></tr>
+              <tr><td>Gap 2</td><td><input class="score-input" type="text" placeholder="Your word"></td><td style="font-size:12px; color:var(--text-muted);">Correct: six fifteen</td></tr>
+              <tr><td>Gap 3</td><td><input class="score-input" type="text" placeholder="Your word"></td><td style="font-size:12px; color:var(--text-muted);">Correct: insurance</td></tr>
+              <tr><td>Gap 4</td><td><input class="score-input" type="text" placeholder="Your word"></td><td style="font-size:12px; color:var(--text-muted);">Correct: fourteen</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 4 — Choose the correct answer</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: c</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: c</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 5 — Extended answers</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">Correct: b</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- READING SCORE -->
+      <div class="part-card" style="margin-bottom:24px;">
+        <div class="part-header">
+          <span class="part-badge">Reading</span>
+          <span class="part-title">Answers</span>
+        </div>
+        <div class="part-body">
+          <table class="score-table">
+            <thead><tr><th>Question</th><th>Your Answer</th><th>Correct Answer</th></tr></thead>
+            <tbody>
+              <tr class="score-section-row"><td colspan="3">Part 1 — Short texts</td></tr>
+              <tr><td>Text 1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Text 2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Text 3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Text 4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 2 — Complete the sentence</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b — so</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — usually</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b — send</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b — make</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 3 — Extended sentences</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — straightforward</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — praised</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — been</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — proceeded</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 4 — Advanced word choice</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — depended</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b — refrain</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — advised</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">a — sensible</td></tr>
+              <tr class="score-section-row"><td colspan="3">Part 5 — Comprehension (smartphones article)</td></tr>
+              <tr><td>Q1</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Q2</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Q3</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Q4</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+              <tr><td>Q5</td><td><input class="score-input" type="text" placeholder="a / b / c"></td><td style="font-size:12px; color:var(--text-muted);">b</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SELF-ASSESSMENT -->
+      <div class="part-card">
+        <div class="part-header">
+          <span class="part-badge">Speaking &amp; Writing</span>
+          <span class="part-title">Self-assessment notes</span>
+        </div>
+        <div class="part-body">
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Use these boxes to note what went well and what to practise. For Speaking, play back your recordings and evaluate yourself.</p>
+          <table class="score-table">
+            <thead><tr><th>Section</th><th>What went well</th><th>What to improve</th></tr></thead>
+            <tbody>
+              <tr><td style="white-space:nowrap; font-weight:500;">Speaking<br><span style="font-weight:400; font-size:12px; color:var(--text-muted);">Parts 1–5</span></td>
+                <td><textarea style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px 8px; font-size:13px; min-height:60px; font-family:inherit; resize:vertical;" placeholder="e.g. Full sentences, clear pace..."></textarea></td>
+                <td><textarea style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px 8px; font-size:13px; min-height:60px; font-family:inherit; resize:vertical;" placeholder="e.g. Tense accuracy, Part 5 length..."></textarea></td>
+              </tr>
+              <tr><td style="white-space:nowrap; font-weight:500;">Writing<br><span style="font-weight:400; font-size:12px; color:var(--text-muted);">Parts 1–2</span></td>
+                <td><textarea style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px 8px; font-size:13px; min-height:60px; font-family:inherit; resize:vertical;" placeholder="e.g. Covered all bullet points, used greeting..."></textarea></td>
+                <td><textarea style="width:100%; border:1px solid var(--border); border-radius:5px; padding:6px 8px; font-size:13px; min-height:60px; font-family:inherit; resize:vertical;" placeholder="e.g. Word count, formal tone for Part 2..."></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:24px; padding:16px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:12px;">My total score estimate</div>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+              <div style="text-align:center;">
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Speaking</div>
+                <input type="text" style="width:100%; text-align:center; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:16px; font-weight:600;" placeholder="—">
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Listening</div>
+                <input type="text" style="width:100%; text-align:center; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:16px; font-weight:600;" placeholder="— / 17">
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Reading</div>
+                <input type="text" style="width:100%; text-align:center; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:16px; font-weight:600;" placeholder="— / 21">
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Writing</div>
+                <input type="text" style="width:100%; text-align:center; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:16px; font-weight:600;" placeholder="—">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; padding:40px 20px; color:var(--text-muted); font-size:14px; border-top:1px solid var(--border); margin-top:32px;">
+        <p style="font-family:'DM Serif Display', serif; font-size:20px; color:var(--text); margin-bottom:8px;">Well done for completing the practice test.</p>
+        <p>Review your answers, revisit any weak sections, and keep practising every day.</p>
+        <p style="margin-top:12px; font-size:12px;">Queen's &amp; Queen's · Upskill from Cambridge A2–B1 · Practice use only</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function startTest() {
+    document.getElementById('coverPage').style.display = 'none';
+    document.getElementById('testInterface').style.display = 'block';
+    goSection('speaking');
+  }
+
+  function goSection(name) {
+    document.querySelectorAll('.section-page').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
+    const target = document.getElementById('sec-' + name);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const pills = document.querySelectorAll('.nav-pill');
+    const sectionMap = { speaking: 0, listening: 1, reading: 2, writing: 3, transcripts: 4, scores: 5 };
+    if (sectionMap[name] !== undefined) pills[sectionMap[name]].classList.add('active');
+  }
+
+  function countWords(textareaId, counterId) {
+    const text = document.getElementById(textareaId).value.trim();
+    const words = text === '' ? 0 : text.split(/\s+/).filter(w => w.length > 0).length;
+    const counter = document.getElementById(counterId);
+    counter.textContent = words;
+    counter.style.color = words >= 50 ? 'var(--teal)' : 'var(--red)';
+  }
+</script>
+</body>
+</html>
